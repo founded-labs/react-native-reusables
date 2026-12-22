@@ -19,6 +19,7 @@ export * from './collapsible';
 export * from './context-menu';
 export * from './dialog';
 export * from './dropdown-menu';
+export * from './field';
 export * from './hover-card';
 export * from './input';
 export * from './label';

@@ -1,0 +1,197 @@
+---
+title: Field
+description: Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+---
+
+import { CommandTabs } from '@docs/components/command-tabs';
+import { PreviewCard } from '@docs/components/preview-card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@docs/components/ui/tabs';
+import { FieldPreview } from '@docs/components/examples';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import {
+  StylingLibraryTabs,
+  StylingLibraryTabsNativewindContent,
+  StylingLibraryTabsUnwindContent,
+} from '@docs/components/styling-library-tabs';
+
+<div className="h-5" />
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <div id="preview" className='*:hidden scroll-m-20' aria-hidden>
+      ## Preview
+    </div>
+    <PreviewCard
+      preview={
+        <div className='w-full max-w-sm'>
+          <FieldPreview />
+        </div>
+      }
+    />
+  </TabsContent>
+  <TabsContent value="code">
+    ```json doc-gen:file
+    {
+      "file": "./node_modules/@rnr/registry/src/examples/field.tsx",
+      "codeblock": {
+        "lang": "tsx"
+      }
+    }
+    ```
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger id="cli" value="cli">CLI</TabsTrigger>
+    <TabsTrigger id="manual" value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <CommandTabs args={["add", "field"]}/>
+  </TabsContent>
+  <TabsContent value="manual">
+    <Steps>
+      <Step>
+
+        **Install the following dependency:**
+
+        ```
+        npx expo install @rn-primitives/label
+        ```
+
+      </Step>
+      <Step>
+
+        **Copy and paste the following code into your project.**
+
+        <StylingLibraryTabs>
+          <StylingLibraryTabsNativewindContent>
+          ```json doc-gen:file
+          {
+            "file": "./node_modules/@rnr/registry/src/nativewind/components/ui/label.tsx",
+            "codeblock": {
+              "lang": "tsx",
+              "meta": "title=\"@/components/ui/label.tsx\""
+            }
+          }
+          ```
+
+          ```json doc-gen:file
+          {
+            "file": "./node_modules/@rnr/registry/src/nativewind/components/ui/text.tsx",
+            "codeblock": {
+              "lang": "tsx",
+              "meta": "title=\"@/components/ui/text.tsx\""
+            }
+          }
+          ```
+
+          ```json doc-gen:file
+          {
+            "file": "./node_modules/@rnr/registry/src/nativewind/components/ui/field.tsx",
+            "codeblock": {
+              "lang": "tsx",
+              "meta": "title=\"@/components/ui/field.tsx\""
+            }
+          }
+          ```
+          </StylingLibraryTabsNativewindContent>
+
+          <StylingLibraryTabsUnwindContent>
+          ```json doc-gen:file
+          {
+            "file": "./node_modules/@rnr/registry/src/uniwind/components/ui/label.tsx",
+            "codeblock": {
+              "lang": "tsx",
+              "meta": "title=\"@/components/ui/label.tsx\""
+            }
+          }
+          ```
+
+          ```json doc-gen:file
+          {
+            "file": "./node_modules/@rnr/registry/src/uniwind/components/ui/text.tsx",
+            "codeblock": {
+              "lang": "tsx",
+              "meta": "title=\"@/components/ui/text.tsx\""
+            }
+          }
+          ```
+
+          ```json doc-gen:file
+          {
+            "file": "./node_modules/@rnr/registry/src/uniwind/components/ui/field.tsx",
+            "codeblock": {
+              "lang": "tsx",
+              "meta": "title=\"@/components/ui/field.tsx\""
+            }
+          }
+          ```
+          </StylingLibraryTabsUnwindContent>
+        </StylingLibraryTabs>
+
+      </Step>
+      <Step>
+
+        **Update the import paths to match your project setup.**
+
+      </Step>
+    </Steps>
+
+  </TabsContent>
+</Tabs>
+
+### Usage
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+```
+
+```tsx
+<FieldSet>
+  <FieldLegend>Profile</FieldLegend>
+  <FieldDescription>These details appear on your public profile.</FieldDescription>
+  <FieldGroup>
+    <Field>
+      <FieldLabel htmlFor="username" nativeID="username">
+        Username
+      </FieldLabel>
+      <Input id="username" autoComplete="username" placeholder="evilrabbit" />
+      <FieldDescription>Choose a unique username for your account.</FieldDescription>
+    </Field>
+    <Field invalid>
+      <FieldLabel htmlFor="email" nativeID="email">
+        Email
+      </FieldLabel>
+      <Input
+        id="email"
+        keyboardType="email-address"
+        autoComplete="email"
+        aria-invalid
+        className="border-destructive"
+      />
+      <FieldError>Enter a valid email address.</FieldError>
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+Use `orientation="horizontal"` with `FieldContent` and `FieldTitle` for controls
+such as a switch, and `disabled` or `invalid` on `Field` to style its label and
+title. `FieldError` also accepts an `errors` array, for example from a form
+library, and renders each unique message once.
