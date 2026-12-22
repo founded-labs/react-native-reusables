@@ -12,6 +12,7 @@ export const COMPONENTS = [
   { slug: 'context-menu', name: 'Context Menu' },
   { slug: 'dialog', name: 'Dialog' },
   { slug: 'dropdown-menu', name: 'Dropdown Menu' },
+  { slug: 'field', name: 'Field' },
   { slug: 'hover-card', name: 'Hover Card' },
   { slug: 'input', name: 'Input' },
   { slug: 'label', name: 'Label' },
