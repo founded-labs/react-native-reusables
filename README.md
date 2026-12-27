@@ -8,6 +8,13 @@ Bringing [shadcn/ui](https://ui.shadcn.com) to React Native. Beautifully crafted
 
 Visit https://reactnativereusables.com/docs to view the documentation.
 
+## Agent skill
+
+The [React Native Reusables skill](./skills/react-native-reusables/SKILL.md) gives
+coding agents guidance on setup, component composition, styling, and portals.
+Install the `skills/react-native-reusables` directory using your agent's skill
+installation workflow, or point your agent to the file directly.
+
 ## Community Resources
 
 See the [community resources](./COMMUNITY_RESOURCES.md) for community-maintained components, libraries, and templates.
